@@ -1,0 +1,1 @@
+<img src="<?php echo URL ; ?>img/boom 2017-2018.png" />
