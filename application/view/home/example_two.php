@@ -1,4 +1,8 @@
-<div class="container">
-    <h2>You are in the View: application/view/home/example_two.php (everything in the box comes from this file)</h2>
-    <p>In a real application this could be a normal page.</p>
-</div>
+<section class="py-5">
+	<div class="container">
+		<div class="thor-card p-4">
+			<h3 style="color: var(--color-gold);">Voorbeeld Pagina 2</h3>
+			<p>Dit is een voorbeeld pagina van de applicatie.</p>
+		</div>
+	</div>
+</section>
