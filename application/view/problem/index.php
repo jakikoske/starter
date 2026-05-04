@@ -1,11 +1,17 @@
-<div style="position: fixed;z-index:-1;height:100%;width:100%">
-	<iframe frameborder="0" height="100%" width="100%" src="https://youtube.com/embed/dQw4w9WgXcQ?autoplay=1&controls=0&showinfo=0&autohide=1"></iframe>
-</div>
-
-<center class="text-danger">
-	<div class="intro-info-content col-xs-6 col-xs-offset-3 col-sm-4 col-sm-offset-4">
-		<h1> 404 ERROR </h1>
-		<br/>
-		<h2> Page not found </h2>
+<section class="py-5" style="min-height: 80vh; display: flex; align-items: center;">
+	<div class="container text-center">
+		<div class="row justify-content-center">
+			<div class="col-md-6">
+				<div class="thor-card p-5">
+					<h1 style="font-size: 5rem; color: var(--color-gold); margin-bottom: 1rem;">404</h1>
+					<h2 class="mb-3">Pagina niet gevonden</h2>
+					<p>De pagina die je zoekt bestaat niet of is verplaatst.</p>
+					<div class="gold-divider my-4"></div>
+					<a href="<?php echo URL; ?>" class="btn btn-gold">
+						<i class="fa-solid fa-house me-1"></i> Terug naar Home
+					</a>
+				</div>
+			</div>
+		</div>
 	</div>
-</center>
+</section>

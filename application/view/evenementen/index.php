@@ -1,149 +1,142 @@
-<div class="container">
-	<div class="row">
-		<div class="col col-xs-12 text-center">
-			<?php if(isset($_COOKIE["thorsessionid"])){ echo
-			'<div class="row">
-				<div class ="col col-1 col-xs-offset-8">
-					<button class="btn waves-effect waves-light light-blue darken-4" onclick="popItUp('."'add'".')" style="margin-top: 20px;">
-						<i class="material-icons right">add</i>
+<section class="py-5">
+	<div class="container">
+		<div class="section-title">
+			<h2>Evenementen</h2>
+		</div>
+
+		<?php if(isset($_COOKIE["thorsessionid"])){ ?>
+		<!-- Admin Controls -->
+		<div class="text-end mb-4">
+			<button class="btn btn-gold" onclick="popItUp('add')">
+				<i class="fa-solid fa-plus me-1"></i> Nieuw Evenement
+			</button>
+		</div>
+
+		<!-- Add Event Modal -->
+		<div class="popup Nshows" id="add" onclick="popItUp('add')"></div>
+		<div class="col-lg-6 mx-auto myPopup Nshows add" id="add">
+			<h3 style="color: var(--color-gold);">Evenement Toevoegen</h3>
+			<div class="gold-divider mb-4"></div>
+			<form action="evenementen/addEvent" method="post">
+				<div class="mb-3">
+					<label for="naam" class="form-label">Naam *</label>
+					<input id="naam" name="naam" type="text" class="form-control" placeholder="Evenement naam">
+				</div>
+				<div class="mb-3">
+					<label for="locatie" class="form-label">Locatie *</label>
+					<input id="locatie" name="locatie" type="text" class="form-control" placeholder="Locatie">
+				</div>
+				<div class="row g-3 mb-3">
+					<div class="col-md-6">
+						<label for="start" class="form-label">Start</label>
+						<input id="start" name="start" type="datetime-local" class="form-control" value="2017-06-01T08:30">
+					</div>
+					<div class="col-md-6">
+						<label for="eind" class="form-label">Einde</label>
+						<input id="eind" name="eind" type="datetime-local" class="form-control" value="2017-06-01T08:30">
+					</div>
+				</div>
+				<div class="mb-3">
+					<label for="banner" class="form-label">Banner URL</label>
+					<input id="banner" name="banner" type="text" class="form-control" placeholder="URL naar banner afbeelding">
+				</div>
+				<div class="mb-3">
+					<label for="tekst" class="form-label">Beschrijving</label>
+					<textarea id="tekst" name="tekst" class="form-control" style="height: 150px; resize: vertical;"></textarea>
+				</div>
+				<p class="mb-3" style="font-size: 0.8rem;">* Verplicht</p>
+				<button class="btn btn-gold" type="submit">
+					<i class="fa-solid fa-paper-plane me-1"></i> Toevoegen
+				</button>
+			</form>
+		</div>
+
+		<!-- Edit Event Modal -->
+		<div class="popup Nshows" id="edit" onclick="popItUp('edit')"></div>
+		<div class="col-lg-6 mx-auto myPopup Nshows edit" id="edit">
+			<h3 style="color: var(--color-gold);">Evenement Bewerken</h3>
+			<div class="gold-divider mb-4"></div>
+			<form class="link edit" action="" method="post">
+				<div class="mb-3">
+					<label for="banner" class="form-label">Banner</label>
+					<input id="banner" name="banner" type="text" class="form-control link edit">
+				</div>
+				<div class="mb-3">
+					<label for="naam" class="form-label">Naam *</label>
+					<input id="naam" name="naam" type="text" class="form-control link edit">
+				</div>
+				<div class="mb-3">
+					<label for="locatie" class="form-label">Locatie *</label>
+					<input id="locatie" name="locatie" type="text" class="form-control link edit">
+				</div>
+				<div class="row g-3 mb-3">
+					<div class="col-md-6">
+						<label for="start" class="form-label">Start</label>
+						<input id="start" name="start" type="text" class="form-control link edit">
+					</div>
+					<div class="col-md-6">
+						<label for="eind" class="form-label">Einde</label>
+						<input id="eind" name="eind" type="text" class="form-control link edit">
+					</div>
+				</div>
+				<div class="mb-3">
+					<label for="tekst" class="form-label">Beschrijving</label>
+					<textarea id="tekst" name="tekst" class="form-control link edit" style="height: 150px; resize: vertical;"></textarea>
+				</div>
+				<p class="mb-3" style="font-size: 0.8rem;">* Verplicht</p>
+				<button class="btn btn-gold" type="submit">
+					<i class="fa-solid fa-pen me-1"></i> Bijwerken
+				</button>
+			</form>
+		</div>
+
+		<!-- Remove Event Modal -->
+		<div class="popup Nshows" id="remove" onclick="popItUp('remove')"></div>
+		<div class="col-lg-4 mx-auto myPopup Nshows remove" id="remove">
+			<h3 style="color: var(--color-gold);">Evenement Verwijderen?</h3>
+			<div class="gold-divider mb-4"></div>
+			<form class="link remove" action="" method="post">
+				<p class="link remove mb-4"></p>
+				<div class="d-flex gap-2 justify-content-center">
+					<button class="btn btn-gold link remove" type="submit">
+						<i class="fa-solid fa-check me-1"></i> Ja
+					</button>
+					<button type="button" class="btn btn-outline-gold" onclick="popItUp('remove')">
+						<i class="fa-solid fa-xmark me-1"></i> Nee
 					</button>
 				</div>
-			</div>
-			<div class="row">
-				<div class="popup Nshows" id="add" onclick="popItUp('."'add'".')">
-				</div>
-				<div class="col col-xs-8 col-xs-offset-2 myPopup Nshows add" id="add">
-					<h3>add event</h3>
-					<br>
-					<form action="evenementen\addEvent" method="post">
-						<div class="input-field row">
-							<div class="col col-xs-8 col-xs-offset-1 col-md-6 col-md-offset-2">
-								<input id="naam" name="naam" type="text" class="validate" value="">
-								<input id="locatie" name="locatie" type="text" class="validate" value="">
-								<input id="start" name="start" type="datetime-local" class="validate" value="2017-06-01T08:30">
-								<input id="eind" name="eind" type="datetime-local" class="validate" value="2017-06-01T08:30">
-								<input id="banner" name="banner" type="text" class="validate" value="">
-								<textarea style="width:100%; height: 350px; resize: vertical;" id="tekst" name="tekst" type="text" class="validate" value=""></textarea>
-								</div>
-							<div class="col col-xs-3 col-md-4">
-								<label for="naam">Naam *</label>
-								<label for="locatie">Locatie *</label>
-								<label for="start">start</label>
-								<label for="eind">eind</label>
-								<label for="banner">banner</label>
-								<label for="tekst">tekst</label>
-							</div>
-						</div>
-						<div class="input-field col xol-xs-12">
-						<p>* Required</p>
-							<button class="btn waves-effect waves-light light-blue darken-4" type="submit" style="margin-top: 20px;">
-								<i class="material-icons right">send</i>
-							</button>
-						</div>
-					</form>
-				</div>
-				<div class="popup Nshows" id="edit" onclick="popItUp('."'edit'".')">
-				</div>
-				<div class="col  col-xs-10 col-xs-offset-1 col-md-6 col-md-offset-3 Nshows myPopup edit" id="edit">
-					<h3>Edit event</h3>
-					<br>
-					<form class="link edit" action="" method="post" class="col-s12">
-						<div class="input-field row">
-							<div class="col col-xs-6 col-xs-offset-1 col-md-4 col-md-offset-3">
-								<input id="banner" name="banner" type="text" class="validate link edit" value="">
-								<input id="naam" name="naam" type="text" class="validate link edit" value="">
-								<input id="locatie" name="locatie" type="text" class="validate link edit" value="">
-								<input id="start" name="start" type="text" class="validate link edit" value="">
-								<input id="eind" name="eind" type="text" class="validate link edit" value="">
-								<textarea style="width:100%; height: 150px; resize: vertical;" id="tekst" name="tekst" type="text" class="validate link edit" value=""></textarea>
-							</div>
-							<div class="col col-xs-4 col-md-4">
-								<label for="banner">banner</label>
-								<label for="naam">Naam *</label>
-								<label for="locatie">Locatie *</label>
-								<label for="start">start</label>
-								<label for="eind">eind</label>
-								<label for="tekst">tekst</label>
-							</div>
-						</div>
-						<div class="input-field col col-xs-12">
-						<p>* Required</p>
-							<button class="btn waves-effect waves-light light-blue darken-4" type="submit" style="margin-top: 20px;">
-								<i class="material-icons right">update</i>
-							</button>
-						</div>
-					</form>
-				</div>
-				<div class="popup Nshows" id="remove" onclick="popItUp('."'remove'".')">
-				</div>
-				<div class="col  col-xs-10 col-xs-offset-1 col-md-6 col-md-offset-3 Nshows myPopup remove" id="remove">
-					<h3>Remove Event?</h3>
-					<br>
-					<form class="link remove" action="" method="post" class="col-s12">
-						<div class="input-field row">
-							<div class="col col-xs-4 col-xs-offset-4 remove">
-								<p>remove </p><p class="link remove"></p>
-							</div>
-							<div class="col col-xs-4 col-xs-offset-4">
-								<button class="btn waves-effect waves-light light-blue darken-4 link remove" style="margin-top: 20px;">
-									<i class="material-icons right">yes</i>
-								</button>
-								<button type="button" class="btn waves-effect waves-light light-blue darken-4" onclick="popItUp('."'remove'".')" style="margin-top: 20px;">
-									<i class="material-icons right">no</i>
-								</button>
-							</div>
-						</div>
-					</form>
-				</div>
-			</div>';
+			</form>
+		</div>
+		<?php } ?>
+
+		<!-- Events List -->
+		<div class="row g-4">
+			<?php foreach($events as $event){
+				echo "<div class='col-12' id='event". $event->id ."'>";
+				echo "<div class='thor-card p-4'>";
+				echo "<div class='row align-items-start'>";
+				echo "<div class='col-md-4 mb-3 mb-md-0'>";
+				echo "<img class='img-fluid' style='border-radius: var(--radius); width: 100%;' src='" . URL . "img/banner/mosselfest.jpg' alt='Event banner' />";
+				echo "</div>";
+				echo "<div class='col-md-8'>";
+				if(isset($_COOKIE["thorsessionid"])){
+					echo "<div class='float-end d-flex gap-1'>";
+					echo "<button class='btn btn-sm btn-outline-gold' onclick='fill(\"edit\"," . $event->id . ")'><i class='fa-solid fa-pen'></i></button>";
+					echo "<button class='btn btn-sm btn-outline-gold' onclick='fill(\"remove\"," . $event->id . ")'><i class='fa-solid fa-trash'></i></button>";
+					echo "</div>";
+				}
+				echo "<h4 class='eventName' style='color: var(--color-gold); padding-top: 0;'>" . $event->naam . "</h4>";
+				echo "<p class='mb-1'><i class='fa-solid fa-location-dot me-1' style='color: var(--color-gold);'></i> " . $event->locatie . "</p>";
+				echo "<p class='mb-1'><i class='fa-solid fa-clock me-1' style='color: var(--color-gold);'></i> " . $event->start . " - " . $event->eind . "</p>";
+				echo "<p class='mt-2'>" . $event->tekst . "</p>";
+				echo "</div>";
+				echo "</div>";
+				echo "</div>";
+				echo "</div>";
 			}
 			?>
-			<div class="row">
-				<h1>Data van onze evenementen</h1>
-				<br>
-				<?php foreach($events as $event){
-					echo "<div class='container' id='event". $event->id ."' style='position:relative;'>";
-					// echo "<img class='banner' src='" . $event->banner . "' />";
-					echo "<img class='banner' src='" . URL . "img\banner\mosselfest.jpg' />";
-					if(isset($_COOKIE["thorsessionid"])){
-						echo "<div class='topLeft'>";
-						echo "<img class='eventRemove' onclick='fill(" . '"' . "remove" . '",' . $event->id .")'  src='" . URL . "img/svg/bin.svg' />";
-						echo "<img class='eventRemove' onclick='fill(" . '"' . "edit" . '",' . $event->id .")'  src='" . URL . "img/svg/gear.svg' />";
-						echo "</div>";
-					}
-					echo "<p class='eventName'>" . $event->naam ."</p>";
-					echo "<p class='eventLoc'>" . $event->locatie ."</p>";
-					echo "<p class='eventStart'>" . $event->start ."</p>";
-					echo "<p class='eventEnd'>" . $event->eind ."</p>";
-					echo "<p class='eventTekst'>" . $event->tekst ."</p>";
-					echo "</div><br>";
-				}
-				?>
-			</div>
 		</div>
 	</div>
-</div>
+</section>
 
-<script type="text/javascript" src="<?php echo URL; ?>js/popItUp.js"></script>
-
-<script>
-function fill(name,id){
-	var links = document.querySelectorAll(".link" + ("."+name));
-	var info = document.getElementById(("event" + id)).children;
-	if(name == "edit"){
-		links[0].action = ('<?PHP echo URL ; ?>\' + 'evenementen\\editEvent\\' + id);
-		console.log(links);
-		links[1].value = info[0].src;
-		links[2].value = info[2].innerHTML;
-		links[3].value = info[3].innerHTML;
-		links[4].value = info[4].innerHTML;
-		links[5].value = info[5].innerHTML;
-		links[6].value = info[6].innerHTML;
-	}
-	else if(name == "remove"){
-		links[0].action = ('<?PHP echo URL ; ?>\' + 'evenementen\\deleteEvent\\' + id);
-		links[1].innerHTML = info[2].innerHTML;
-	}
-	popItUp(name);
-}
-</script>
+<script src="<?php echo URL; ?>js/popItUp.js"></script>

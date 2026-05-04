@@ -1,70 +1,75 @@
-<div class="container">
-	<div class="row">
-		<div class="col col-md-12 text-center">
-			<div class="row">
-				<div class="popup Nshows" id="edit" onclick="popItUp('edit')">
+<section class="py-5">
+	<div class="container">
+		<div class="section-title">
+			<h2>Alle Schachten</h2>
+		</div>
+
+		<!-- Edit Modal -->
+		<div class="popup Nshows" id="edit" onclick="popItUp('edit')"></div>
+		<div class="col-lg-5 mx-auto myPopup Nshows edit" id="edit">
+			<h3 style="color: var(--color-gold);">Persoon Bewerken</h3>
+			<div class="gold-divider mb-4"></div>
+			<form class="link edit" action="" method="post">
+				<div class="mb-3">
+					<label for="voornaam" class="form-label">Voornaam *</label>
+					<input id="voornaam" name="voornaam" type="text" class="form-control link edit">
 				</div>
-				<div class="col  col-xs-10 col-xs-offset-1 col-md-6 col-md-offset-3 Nshows myPopup edit" id="edit">
-					<h3>Edit persoon</h3>
-					<br>
-					<form class="link edit" action="" method="post" class="col-s12">
-						<div class="input-field row">
-							<div class="col col-xs-6 col-xs-offset-1 col-md-4 col-md-offset-3">
-								<input id="voornaam" name="voornaam" type="text" class="validate link edit" value="">
-								<input id="naam" name="naam" type="text" class="validate link edit" value="">
-								<input id="email" name="email" type="text" class="validate link edit" value="">
-						    </div>
-							<div class="col col-xs-4 col-md-4">
-								<label for="voornaam">Voornaam *</label>
-								<label for="naam">Naam *</label>
-								<label for="email">Email</label>
-							</div>
-						</div>
-						<div class="input-field col col-xs-12">
-						<p>* Required</p>
-							<button class="btn waves-effect waves-light light-blue darken-4" type="submit" style="margin-top: 20px;">
-								<i class="material-icons right">update</i>
-							</button>
-						</div>
-					</form>
+				<div class="mb-3">
+					<label for="naam" class="form-label">Naam *</label>
+					<input id="naam" name="naam" type="text" class="form-control link edit">
 				</div>
-			</div>
-			<div class="row">
-				<div class="recuringTable col col-md-8 col-md-offset-2">
-					<h1>alle schachten</h1>
+				<div class="mb-3">
+					<label for="email" class="form-label">Email</label>
+					<input id="email" name="email" type="text" class="form-control link edit">
+				</div>
+				<p class="mb-3" style="font-size: 0.8rem;">* Verplicht</p>
+				<button class="btn btn-gold" type="submit">
+					<i class="fa-solid fa-pen me-1"></i> Bijwerken
+				</button>
+			</form>
+		</div>
+
+		<!-- Schachten Table -->
+		<div class="row justify-content-center">
+			<div class="col-lg-8">
+				<div class="thor-card p-0" style="overflow: hidden;">
 					<table>
-						<?php foreach($schachten as $schacht ){
-							echo "<tr id='schacht". $schacht->id ."'>" ;
-							echo "	<td>" . $schacht->voornaam . "</td>";
-							echo "	<td>" . $schacht->achternaam . "</td>";
-							echo "	<td>" . $schacht->naam . "</td>";
-							echo "	<td><img onclick='fill(" . '"' . "edit" . '",' . $schacht->id .")'  src='" . URL . "img/svg/gear.svg' /></a></td>";
-							echo "</tr>" ;
+						<thead>
+							<tr>
+								<th>Voornaam</th>
+								<th>Achternaam</th>
+								<th>Naam</th>
+								<th style="width: 50px;"></th>
+							</tr>
+						</thead>
+						<tbody>
+						<?php foreach($schachten as $schacht){
+							echo "<tr id='schacht". $schacht->id ."'>";
+							echo "<td>" . $schacht->voornaam . "</td>";
+							echo "<td>" . $schacht->achternaam . "</td>";
+							echo "<td>" . $schacht->naam . "</td>";
+							echo "<td class='text-center'><button class='btn btn-sm btn-outline-gold' onclick='fill(\"edit\"," . $schacht->id .")'><i class='fa-solid fa-gear'></i></button></td>";
+							echo "</tr>";
 						}
 						?>
+						</tbody>
 					</table>
 				</div>
 			</div>
-		<div>
+		</div>
 	</div>
-</div>
+</section>
 
-<script type="text/javascript" src="<?php echo URL; ?>js/popItUp.js"></script>
-
+<script src="<?php echo URL; ?>js/popItUp.js"></script>
 <script>
-function fill(name,id){
-	var links = document.querySelectorAll(".link" + ("."+name));
+function fill(name, id){
+	var links = document.querySelectorAll(".link" + "." + name);
 	if(name == "edit"){
-		links[0].action = ('<?PHP echo URL ; ?>\' + 'abactis\\editPersoon\\' + id);
-		var info = document.getElementById(("peter" + id));
-		links[1].value = info.cells[1].innerHTML;
-		links[2].value = info.cells[2].innerHTML;
-		links[3].value = info.cells[3].innerHTML;
-	}
-	else if(name == "remove"){
-		links[0].action = ('<?PHP echo URL ; ?>\' + 'abactis\\deletePersoon\\' + id);
-		var info = document.getElementById(("peter" + id));
-		links[1].innerHTML = (info.cells[1].innerHTML + " " +info.cells[2].innerHTML);
+		links[0].action = '<?php echo URL; ?>' + 'abactis/editPersoon/' + id;
+		var info = document.getElementById("schacht" + id);
+		links[1].value = info.cells[0].innerHTML;
+		links[2].value = info.cells[1].innerHTML;
+		links[3].value = info.cells[2].innerHTML;
 	}
 	popItUp(name);
 }
